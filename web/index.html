@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mumbai Housing Price Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mumbai Housing Price Predictor</h1>
+      <p class="subtitle">OLS Linear Regression &mdash; College Project</p>
+    </header>
+
+    <main>
+      <form id="predict-form" novalidate>
+        <div class="form-grid">
+
+          <!-- BHK -->
+          <div class="form-group">
+            <label for="bhk">BHK <span class="required">*</span></label>
+            <input
+              type="number"
+              id="bhk"
+              name="bhk"
+              min="1"
+              max="10"
+              step="1"
+              placeholder="e.g. 3"
+              required
+            />
+            <span class="hint">Number of bedrooms</span>
+          </div>
+
+          <!-- Area -->
+          <div class="form-group">
+            <label for="area">Area (sq ft) <span class="required">*</span></label>
+            <input
+              type="number"
+              id="area"
+              name="area"
+              min="100"
+              step="1"
+              placeholder="e.g. 1200"
+              required
+            />
+            <span class="hint">Carpet/built-up area in sq ft</span>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="age">Property Age <span class="required">*</span></label>
+            <select id="age" name="age" required>
+              <option value="" disabled selected>Select age</option>
+              <option value="New">New</option>
+              <option value="Resale">Resale</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+            <span class="hint">New construction or resale</span>
+          </div>
+
+          <!-- Type -->
+          <div class="form-group">
+            <label for="type">Type <span class="required">*</span></label>
+            <select id="type" name="type" required>
+              <option value="" disabled selected>Select type</option>
+            </select>
+            <span class="hint">Property type (Apartment, Villa, etc.)</span>
+          </div>
+
+          <!-- Locality (display only — not a model feature) -->
+          <div class="form-group">
+            <label for="locality">Locality <span class="optional">(optional)</span></label>
+            <input
+              type="text"
+              id="locality"
+              name="locality"
+              placeholder="e.g. Bandra, Andheri…"
+              autocomplete="off"
+            />
+            <span class="hint">For display only — not used in prediction</span>
+          </div>
+
+          <!-- Region -->
+          <div class="form-group">
+            <label for="region">Region <span class="required">*</span></label>
+            <select id="region" name="region" required>
+              <option value="" disabled selected>Select region</option>
+            </select>
+            <span class="hint">Broad area of Mumbai</span>
+          </div>
+
+          <!-- Status -->
+          <div class="form-group">
+            <label for="status">Status <span class="required">*</span></label>
+            <select id="status" name="status" required>
+              <option value="" disabled selected>Select status</option>
+            </select>
+            <span class="hint">Ready to move / Under construction</span>
+          </div>
+
+        </div><!-- /.form-grid -->
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Predict Price</button>
+          <button type="reset" id="reset-btn">Reset</button>
+        </div>
+      </form>
+
+      <!-- Result panel -->
+      <section id="result-panel" class="result-panel hidden" aria-live="polite">
+        <div id="result-content"></div>
+      </section>
+
+      <!-- Error panel -->
+      <section id="error-panel" class="error-panel hidden" aria-live="assertive">
+        <p id="error-message"></p>
+      </section>
+
+      <!-- Model metrics -->
+      <section id="metrics-section" class="metrics-section hidden">
+        <h2>Model Performance</h2>
+        <div id="metrics-grid" class="metrics-grid"></div>
+        <p class="metrics-note">
+          Metrics from last training run on held-out test set (80/20 split).
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Mumbai Housing Dataset &mdash; Linear Regression College Project &middot;
+        <a href="/docs" target="_blank" rel="noopener">API Docs</a> &middot;
+        <a href="/health" target="_blank" rel="noopener">Health</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "numeric_cols": [
+    "bhk",
+    "area"
+  ],
+  "categorical_cols": [
+    "type",
+    "region",
+    "status",
+    "age"
+  ],
+  "categorical_unique_values": {
+    "type": [
+      "Apartment",
+      "Independent House",
+      "Penthouse",
+      "Studio Apartment",
+      "Villa"
+    ],
+    "region": [
+      "Ambernath East",
+      "Andheri East",
+      "Andheri West",
+      "Bhayandar East",
+      "Borivali East",
+      "Borivali West",
+      "Chembur",
+      "Dahisar",
+      "Dombivali",
+      "Ghatkopar East",
+      "Goregaon East",
+      "Goregaon West",
+      "Kalyan West",
+      "Kandivali East",
+      "Kandivali West",
+      "Kanjurmarg",
+      "Kharghar",
+      "Malad East",
+      "Malad West",
+      "Mira Road East",
+      "Mulund West",
+      "Naigaon East",
+      "Other",
+      "Panvel",
+      "Powai",
+      "Taloja",
+      "Thane West",
+      "Ulwe",
+      "Vikhroli",
+      "Virar",
+      "Wadala"
+    ],
+    "status": [
+      "Ready to move",
+      "Under Construction"
+    ],
+    "age": [
+      "New",
+      "Resale",
+      "Unknown"
+    ]
+  },
+  "region_top_n": [
+    "Thane West",
+    "Mira Road East",
+    "Dombivali",
+    "Kandivali East",
+    "Kharghar",
+    "Andheri West",
+    "Kalyan West",
+    "Virar",
+    "Mulund West",
+    "Panvel",
+    "Chembur",
+    "Kandivali West",
+    "Powai",
+    "Ulwe",
+    "Kanjurmarg",
+    "Malad West",
+    "Andheri East",
+    "Borivali East",
+    "Vikhroli",
+    "Ghatkopar East",
+    "Taloja",
+    "Borivali West",
+    "Wadala",
+    "Malad East",
+    "Goregaon West",
+    "Naigaon East",
+    "Dahisar",
+    "Bhayandar East",
+    "Goregaon East",
+    "Ambernath East"
+  ]
+}
